@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VMACH-assistant v1.0.0 — Скачать для Windows</title>
+  <meta name="description" content="Офлайн-тренажёр по дисциплине «Вычислительные машины, сети и системы» (НИТУ МИСИС). Установщик и портативная версия для Windows.">
+  <style>
+    :root {
+      --paper: #f4f4ef;
+      --sheet: #fbfbf8;
+      --wash: #e8e9e2;
+      --ink: #0d1014;
+      --soft: #262c33;
+      --rule: #a8ada6;
+      --grid: rgba(40, 90, 120, 0.09);
+      --red: #b12f1b;
+      --on-red: #fbfbf8;
+      --on-ink: #fbfbf8;
+      --ok-bg: #e6f3ea;
+      --ok-ink: #0e4424;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "IBM Plex Mono", Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      --paper: #071b2e;
+      --sheet: #0c2640;
+      --wash: #143658;
+      --ink: #ffffff;
+      --soft: #d4e6f7;
+      --rule: #5b8ab5;
+      --grid: rgba(190, 224, 255, 0.09);
+      --red: #ffd166;
+      --on-red: #071b2e;
+      --on-ink: #071b2e;
+      --ok-bg: #0e3838;
+      --ok-ink: #b8f9d6;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+    }
+    .sheet {
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1.5px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: var(--red);
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      background: var(--wash);
+      color: var(--ink);
+    }
+    .theme-btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 38px;
+      padding: 6px 14px;
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover {
+      background: var(--wash);
+    }
+    .hero {
+      padding: 28px 24px 24px;
+      border-bottom: 1.5px solid var(--ink);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--soft);
+      font-size: 16px;
+    }
+    .content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.primary {
+      border-top: 4px solid var(--red);
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .size {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--soft);
+    }
+    .card p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 15px;
+      flex: 1;
+    }
+    .fname {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--wash);
+      padding: 6px 10px;
+      border: 1px solid var(--rule);
+      word-break: break-all;
+    }
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      transition: transform 0.08s ease;
+      text-align: center;
+    }
+    .btn:active {
+      transform: translateY(2px);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--on-ink);
+      box-shadow: 0 3px 0 var(--red);
+    }
+    .btn-primary:hover {
+      background: var(--red);
+      color: var(--on-red);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .btn-secondary {
+      background: var(--wash);
+      color: var(--ink);
+    }
+    .btn-secondary:hover {
+      background: var(--sheet);
+    }
+    .callout {
+      background: var(--wash);
+      border: 1.5px solid var(--ink);
+      border-left: 4px solid var(--red);
+      padding: 14px 16px;
+      font-size: 15px;
+    }
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .mirror-box {
+      border: 1.5px solid var(--ink);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .mirror-text h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+    .mirror-text p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--soft);
+    }
+    details {
+      border: 1px solid var(--rule);
+      padding: 12px 16px;
+      background: var(--sheet);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .hashes {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .hash-item {
+      background: var(--wash);
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      word-break: break-all;
+    }
+    .footer {
+      border-top: 1.5px solid var(--ink);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--soft);
+    }
+    .footer a {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 8px 8px 24px; }
+      .topbar, .hero, .content, .footer { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="sheet">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>VMACH-assistant</span>
+        </div>
+        <div class="top-actions">
+          <span class="badge">v1.0.0 · Windows x64</span>
+          <button class="theme-btn" id="themeToggle" type="button">Синька</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">НИТУ МИСИС · Вычислительные машины, сети и системы</p>
+        <h1>Офлайн-тренажёр VMACH-assistant</h1>
+        <p class="lead">Работает полностью автономно без интернета и VPN. Выберите стандартный установщик с ярлыками или портативный exe-файл без установки.</p>
+      </section>
+
+      <section class="content">
+        <div class="cards">
+          <article class="card primary">
+            <div class="card-head">
+              <h2>Установщик Windows</h2>
+              <span class="size">207,8 МБ</span>
+            </div>
+            <p>Рекомендуется для большинства ПК. Устанавливает приложение, создаёт ярлык на рабочем столе и в меню «Пуск».</p>
+            <div class="fname">VMACH-assistant-Setup-1.0.0.exe</div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://github.com/Ai-b0ss/vmach-assistant/releases/download/v1.0.0/VMACH-assistant-Setup-1.0.0.exe">Скачать установщик (GitHub)</a>
+              <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1N_uv1QHZAj1ur0Ld5EWUHqBKk1PFI2qh" target="_blank" rel="noopener">Зеркало на Google Диске</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Портативная версия</h2>
+              <span class="size">244,5 МБ</span>
+            </div>
+            <p>Один исполняемый файл — запускается сразу без установки и без прав администратора (удобно с флешки или на учебном ПК).</p>
+            <div class="fname">VMACH-assistant.exe</div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://github.com/Ai-b0ss/vmach-assistant/releases/download/v1.0.0/VMACH-assistant.exe">Скачать портативную (GitHub)</a>
+              <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1N_uv1QHZAj1ur0Ld5EWUHqBKk1PFI2qh" target="_blank" rel="noopener">Зеркало на Google Диске</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Если Windows покажет окно SmartScreen («Система защитила ваш компьютер»)</strong>
+          Сборка студенческая и не подписана платным сертификатом Microsoft. Нажмите <b>«Подробнее»</b> → <b>«Выполнить в любом случае»</b>.
+        </div>
+
+        <div class="mirror-box">
+          <div class="mirror-text">
+            <h3>Не качается напрямую с GitHub?</h3>
+            <p>Откройте общую папку-зеркало на Google Диске — там лежат оба файла и контрольные суммы.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1N_uv1QHZAj1ur0Ld5EWUHqBKk1PFI2qh" target="_blank" rel="noopener">Открыть Google Диск</a>
+        </div>
+
+        <details>
+          <summary>Контрольные суммы SHA-256 (проверка целостности файлов)</summary>
+          <div class="hashes">
+            <div class="hash-item"><b>VMACH-assistant-Setup-1.0.0.exe</b><br>1ec43ecfa0fed6d1ed433464dfed0d5f1d568eceffac4e67a833053fbdf4eb8a</div>
+            <div class="hash-item"><b>VMACH-assistant.exe</b><br>b44309f0bdba0251d80c2e5bc56f379cac619ffddab629e6e2088cea8be88194</div>
+          </div>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <span>VMACH-assistant · Офлайн-релиз v1.0.0 (28.12.2026)</span>
+        <span><a href="https://github.com/Ai-b0ss/vmach-assistant/releases/tag/v1.0.0" target="_blank" rel="noopener">Страница релиза на GitHub</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      var root = document.documentElement;
+      function apply(dark) {
+        if (dark) {
+          root.setAttribute('data-theme', 'dark');
+          btn.textContent = 'Ватман';
+        } else {
+          root.removeAttribute('data-theme');
+          btn.textContent = 'Синька';
+        }
+      }
+      btn.addEventListener('click', function () {
+        apply(root.getAttribute('data-theme') !== 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

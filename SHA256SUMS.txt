@@ -1,0 +1,2 @@
+1ec43ecfa0fed6d1ed433464dfed0d5f1d568eceffac4e67a833053fbdf4eb8a  VMACH-assistant-Setup-1.0.0.exe
+b44309f0bdba0251d80c2e5bc56f379cac619ffddab629e6e2088cea8be88194  VMACH-assistant.exe
