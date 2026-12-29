@@ -429,7 +429,7 @@
 
         <div class="callout">
           <strong>Первый запуск без платной подписи (Windows SmartScreen / macOS Gatekeeper)</strong>
-          В Windows нажмите <b>«Подробнее»</b> → <b>«Выполнить в любом случае»</b>. На macOS после переноса в «Программы» при предупреждении Gatekeeper выполните <code>xattr -cr /Applications/VMACH-assistant.app</code> или откройте через «Системные настройки → Конфиденциальность и безопасность → Всё равно открыть».
+          В Windows нажмите <b>«Подробнее»</b> → <b>«Выполнить в любом случае»</b>. На macOS после переноса в «Программы» при предупреждении Gatekeeper выполните <code>xattr -cr /Applications/VMACH-assistant.app</code> или откройте через «Системные настройки → Конфиденциальность и безопасность → Всё равно открыть». На Linux для AppImage выполните <code>chmod +x VMACH-assistant-1.0.1-linux-x86_64.AppImage</code> (на Ubuntu 24.04 с AppArmor при необходимости добавьте флаг <code>--no-sandbox</code>), либо установите системный пакет <code>sudo apt install ./VMACH-assistant-1.0.1-linux-amd64.deb</code>.
         </div>
 
         <div class="mirror-box">
